@@ -1,0 +1,138 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting This Week?</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+  }
+  body {
+    /* Bright green by default; JS swaps in bright red on the last week. */
+    background: #00cc00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Centered in the window, both axes. */
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  #msg {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica,
+                 Arial, "Helvetica Neue", sans-serif;
+    font-weight: 800;
+    color: #ffffff;
+    text-align: center;
+    line-height: 1.15;
+    font-size: clamp(28px, 9vw, 120px);
+    letter-spacing: -0.02em;
+    padding: 4vw;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+    user-select: none;
+  }
+  /* Tiny, unobtrusive sanity-check line so you can see the logic working. */
+  #meta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 10px;
+    text-align: center;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.65);
+    user-select: none;
+  }
+</style>
+</head>
+<body>
+
+<div id="msg">meeting this week :)</div>
+<div id="meta"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var GREEN = "#00cc00";   // bright green
+  var RED   = "#ff0000";   // bright red
+
+  var now  = new Date();
+  var y    = now.getFullYear();
+  var m    = now.getMonth();          // 0 = January
+  var day  = now.getDate();           // 1..31
+
+  /*
+   * Week model: a normal wall-calendar grid whose weeks start on Monday.
+   * A partial first week and a partial last week each still count as a week,
+   * exactly the way a printed month calendar shows 4, 5, or 6 row-blocks.
+   *
+   *   offset        = how many blank cells sit before the 1st, Monday = 0
+   *   daysInMonth   = 28, 29, 30, or 31
+   *   totalWeeks    = number of week-rows the month occupies  -> 4, 5, or 6
+   *   currentWeek   = which of those rows today falls in       -> 1..totalWeeks
+   */
+  var offset      = (new Date(y, m, 1).getDay() + 6) % 7;
+  var daysInMonth = new Date(y, m + 1, 0).getDate();
+  var totalWeeks  = Math.ceil((offset + daysInMonth) / 7);
+  var currentWeek = Math.ceil((offset + day) / 7);
+
+  /*
+   * THE RULE
+   *  - Month has 5 weeks (or 6): every week except the LAST one is green,
+   *    "meeting this week :)"; the last week is red, "no meeting this week :(".
+   *  - Month has only 4 weeks: always green, "meeting this week :)",
+   *    every day of the month.
+   */
+  var isLastWeek = (currentWeek === totalWeeks);
+  var isFiveWeekMonth = (totalWeeks >= 5);   // covers the rare 6-row month too
+
+  var showRed = isFiveWeekMonth && isLastWeek;
+
+  var body = document.body;
+  var msg  = document.getElementById("msg");
+  var meta = document.getElementById("meta");
+
+  if (showRed) {
+    body.style.background = RED;
+    msg.textContent = "no meeting this week :(";
+  } else {
+    body.style.background = GREEN;
+    msg.textContent = "meeting this week :)";
+  }
+
+  // Small status line (delete this block if you want nothing but the message).
+  var monthName = now.toLocaleString("en-US", { month: "long" });
+  meta.textContent =
+    monthName + " " + y +
+    " \u00b7 " + totalWeeks + "-week month" +
+    " \u00b7 week " + currentWeek + " of " + totalWeeks;
+})();
+</script>
+
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
